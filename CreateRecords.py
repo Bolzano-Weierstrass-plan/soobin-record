@@ -1,4 +1,5 @@
 import argparse
+import sys
 
 def main(args):
     start_day = int(args.start_day)
@@ -42,5 +43,8 @@ if __name__ == '__main__':
                         '--value',
                         default='True',
                         help='set value of the generated records. Example: -v "True"')
+    if len(sys.argv) == 1:
+        parser.print_help(sys.stderr)
+        sys.exit(1)
     args = parser.parse_args()
     main(args)
